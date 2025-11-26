@@ -69,31 +69,30 @@ export const PhotoSlideshow = () => {
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isLiked, setIsLiked] = useState(new Array(PHOTOS.length).fill(false));
-  const [direction, setDirection] = useState("forward");
 
+  // ⭐ Smooth autoplay
   useEffect(() => {
     if (!isAutoPlay) return;
-    const timer = setInterval(() => {
-      setDirection("forward");
-      setCurrentIndex((prev) => (prev + 1) % PHOTOS.length);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [isAutoPlay, currentIndex]);
 
-  const goToSlide = (index) => {
-    setDirection(index > currentIndex ? "forward" : "backward");
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % PHOTOS.length);
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, [isAutoPlay]);
+
+  // ⭐ Navigation
+  const goToSlide = (index: number) => {
     setCurrentIndex(index);
     setIsAutoPlay(false);
   };
 
   const goToPrevious = () => {
-    setDirection("backward");
     setCurrentIndex((prev) => (prev - 1 + PHOTOS.length) % PHOTOS.length);
     setIsAutoPlay(false);
   };
 
   const goToNext = () => {
-    setDirection("forward");
     setCurrentIndex((prev) => (prev + 1) % PHOTOS.length);
     setIsAutoPlay(false);
   };
@@ -111,149 +110,125 @@ export const PhotoSlideshow = () => {
 
   return (
     <section
-      className={`min-h-screen flex items-center justify-center py-20 px-4 relative z-10 ${
-        isFullscreen ? "fixed inset-0 bg-background/95 backdrop-blur-xl z-50" : ""
+      className={`min-h-screen flex items-center justify-center py-20 relative ${
+        isFullscreen ? "fixed inset-0 z-50 bg-black/90 backdrop-blur-xl" : ""
       }`}
     >
       <div
-        className={`w-full space-y-8 transition-all duration-500 ${
-          isFullscreen ? "max-w-7xl" : "max-w-5xl"
+        className={`w-full space-y-10 transition-all duration-700 ${
+          isFullscreen ? "max-w-7xl scale-[1.05]" : "max-w-5xl"
         }`}
       >
+        {/* Title */}
         <div className="text-center space-y-4 animate-fade-in">
-          <h2 className="font-display text-4xl md:text-7xl gradient-text">
+          <h2 className="font-display text-4xl md:text-7xl gradient-text drop-shadow-md">
             Beautiful Memories
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground font-light">
-            Every moment captured, every smile treasured
+            A journey through captured emotions
           </p>
         </div>
 
-        <div className="relative glassmorphism rounded-3xl p-4 md:p-8 shadow-2xl">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-muted/20 to-background/20">
-            <div
-              className={`absolute inset-0 transition-transform duration-[8000ms] ease-out ${
-                isAutoPlay ? "scale-110" : "scale-100"
-              }`}
-            >
-              <img
-                src={PHOTOS[currentIndex]}
-                alt={`Photo ${currentIndex + 1}`}
-                className={`w-full h-full object-cover transition-all duration-700 animate-fade-in`}
-                key={currentIndex}
-              />
-            </div>
+        {/* Main Slideshow */}
+        <div className="relative glassmorphism rounded-3xl p-6 md:p-10 shadow-2xl">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
 
+            {/* ⭐ Parallax background glow */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
+
+            {/* ⭐ Image container with smooth fade & zoom */}
+            <img
+              src={PHOTOS[currentIndex]}
+              key={currentIndex}
+              className="w-full h-full object-cover animate-image-fade rounded-3xl shadow-lg"
+            />
+
+            {/* Left arrow */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/30 backdrop-blur-md hover:bg-background/50 text-foreground hover:scale-110 transition-all shadow-lg"
+              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md hover:bg-white/40 text-white rounded-full p-3 shadow-xl hover:scale-125 transition-all"
               onClick={goToPrevious}
             >
               <ChevronLeft className="w-7 h-7" />
             </Button>
 
+            {/* Right arrow */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/30 backdrop-blur-md hover:bg-background/50 text-foreground hover:scale-110 transition-all shadow-lg"
+              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md hover:bg-white/40 text-white rounded-full p-3 shadow-xl hover:scale-125 transition-all"
               onClick={goToNext}
             >
               <ChevronRight className="w-7 h-7" />
             </Button>
 
-            <div className="absolute top-4 right-4 flex gap-2">
+            {/* Buttons top right */}
+            <div className="absolute top-4 right-4 flex gap-3">
               <Button
                 variant="ghost"
                 size="icon"
-                className="bg-background/30 backdrop-blur-md hover:bg-background/50 text-foreground hover:scale-110 transition-all"
+                className="bg-white/30 hover:bg-white/50 backdrop-blur-md text-white shadow-lg rounded-full"
                 onClick={toggleLike}
               >
                 <Heart
-                  className={`w-5 h-5 ${
-                    isLiked[currentIndex]
-                      ? "fill-rose-gold text-rose-gold"
-                      : ""
-                  }`}
+                  className={`w-6 h-6 ${
+                    isLiked[currentIndex] ? "fill-red-500 text-red-500 scale-125" : ""
+                  } transition-all`}
                 />
               </Button>
 
               <Button
                 variant="ghost"
                 size="icon"
-                className="bg-background/30 backdrop-blur-md hover:bg-background/50 text-foreground hover:scale-110 transition-all"
+                className="bg-white/30 hover:bg-white/50 backdrop-blur-md text-white shadow-lg rounded-full"
                 onClick={toggleAutoPlay}
               >
-                {isAutoPlay ? (
-                  <Pause className="w-5 h-5" />
-                ) : (
-                  <Play className="w-5 h-5" />
-                )}
+                {isAutoPlay ? <Pause /> : <Play />}
               </Button>
 
               <Button
                 variant="ghost"
                 size="icon"
-                className="bg-background/30 backdrop-blur-md hover:bg-background/50 text-foreground hover:scale-110 transition-all"
+                className="bg-white/30 hover:bg-white/50 backdrop-blur-md text-white shadow-lg rounded-full"
                 onClick={toggleFullscreen}
               >
-                <Maximize2 className="w-5 h-5" />
+                <Maximize2 />
               </Button>
             </div>
 
+            {/* Progress bar */}
             {isAutoPlay && (
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-background/20">
-                <div
-                  className="h-full bg-gradient-to-r from-rose-gold via-champagne to-hot-pink animate-pulse"
-                  style={{ animation: "progressBar 4s linear infinite" }}
-                />
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20 overflow-hidden rounded-full">
+                <div className="h-full bg-gradient-to-r from-pink-500 via-rose-400 to-yellow-300 animate-progress" />
               </div>
             )}
           </div>
 
-          <div className="mt-8 overflow-x-auto scrollbar-hide">
-            <div className="flex gap-3 justify-center min-w-max px-4">
+          {/* Thumbnails */}
+          <div className="mt-8 px-4 overflow-x-auto scrollbar-hide">
+            <div className="flex gap-4 justify-center min-w-max">
               {PHOTOS.map((photo, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
-                  className={`relative group flex-shrink-0 transition-all duration-300 ${
+                  className={`relative transition-all duration-300 ${
                     index === currentIndex
-                      ? "ring-4 ring-champagne scale-110"
+                      ? "ring-4 ring-rose-300 scale-110 shadow-xl"
                       : "opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden">
-                    <img
-                      src={photo}
-                      alt={`Thumbnail ${index + 1}`}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                    />
-                  </div>
+                  <img
+                    src={photo}
+                    className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-2xl shadow-md hover:scale-110 transition-transform"
+                  />
 
                   {isLiked[index] && (
-                    <Heart className="absolute -top-1 -right-1 w-5 h-5 fill-rose-gold text-rose-gold animate-pulse" />
-                  )}
-
-                  {index === currentIndex && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-champagne/30 to-transparent rounded-xl pointer-events-none" />
+                    <Heart className="absolute -top-1 -right-1 w-5 h-5 fill-red-500 text-red-500 animate-pulse" />
                   )}
                 </button>
               ))}
             </div>
-          </div>
-
-          <div className="flex md:hidden justify-center gap-2 mt-6 flex-wrap">
-            {PHOTOS.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  index === currentIndex ? "bg-champagne w-8" : "bg-muted w-2"
-                }`}
-                aria-label={`Go to photo ${index + 1}`}
-              />
-            ))}
           </div>
         </div>
       </div>

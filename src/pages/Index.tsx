@@ -92,10 +92,10 @@ const Index = () => {
           {/* Footer */}
           <footer className="py-12 text-center space-y-4 relative z-10">
             <p className="text-muted-foreground text-sm">
-              Made with love for Swethaa.shree 💕
+              Made for Swethaa shree 💕
             </p>
             <p className="text-champagne font-display text-lg">
-              November 27th, 2024
+              November 27th, 2025
             </p>
           </footer>
         </div>

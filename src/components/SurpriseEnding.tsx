@@ -78,7 +78,7 @@ export const SurpriseEnding = () => {
               </div>
               
               <h3 className="font-display text-3xl md:text-5xl gradient-text mb-6">
-                Happy Birthday, Swethaa.shree!
+                Happy Birthday, Swethaa shree!
               </h3>
               
               <p className="font-display text-xl md:text-2xl text-foreground/90 leading-relaxed mb-8 italic">
@@ -89,7 +89,7 @@ export const SurpriseEnding = () => {
               
               <div className="inline-block glassmorphism rounded-2xl px-8 py-4">
                 <p className="text-2xl md:text-3xl font-display gradient-text">
-                  🎂 November 27, 2024 🎂
+                  🎂 November 27, 2025 🎂
                 </p>
               </div>
             </div>
