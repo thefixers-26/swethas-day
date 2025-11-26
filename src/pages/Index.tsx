@@ -1,12 +1,72 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { Countdown } from "@/components/Countdown";
+import { Confetti } from "@/components/Confetti";
+import { FloatingHearts } from "@/components/FloatingHearts";
+import { PhotoSlideshow } from "@/components/PhotoSlideshow";
+import { Candles } from "@/components/Candles";
+import { Message } from "@/components/Message";
 
 const Index = () => {
+  const [showCountdown, setShowCountdown] = useState(true);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [showMessage, setShowMessage] = useState(false);
+
+  const handleCountdownComplete = () => {
+    setShowCountdown(false);
+    setShowConfetti(true);
+    setTimeout(() => setShowConfetti(false), 5000);
+  };
+
+  const handleCandlesComplete = () => {
+    setShowMessage(true);
+    setShowConfetti(true);
+    setTimeout(() => setShowConfetti(false), 5000);
+    
+    // Smooth scroll to message
+    setTimeout(() => {
+      const messageSection = document.querySelector("#message-section");
+      messageSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 500);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="relative min-h-screen bg-gradient-to-br from-background via-primary/20 to-background overflow-x-hidden">
+      {/* Background Effects */}
+      <FloatingHearts />
+      
+      {/* Confetti */}
+      {showConfetti && <Confetti />}
+      
+      {/* Countdown */}
+      {showCountdown && <Countdown onComplete={handleCountdownComplete} />}
+      
+      {/* Main Content */}
+      {!showCountdown && (
+        <div className="relative z-10">
+          {/* Photo Slideshow */}
+          <PhotoSlideshow />
+          
+          {/* Candles Section */}
+          <Candles onAllBlownOut={handleCandlesComplete} />
+          
+          {/* Message Section */}
+          {showMessage && (
+            <div id="message-section" className="scroll-mt-20">
+              <Message />
+            </div>
+          )}
+          
+          {/* Footer */}
+          <footer className="py-12 text-center space-y-4 relative z-10">
+            <p className="text-muted-foreground text-sm">
+              Made with love for Swethaa.shree 💕
+            </p>
+            <p className="text-champagne font-display text-lg">
+              November 27th, 2024
+            </p>
+          </footer>
+        </div>
+      )}
     </div>
   );
 };
