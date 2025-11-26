@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Countdown } from "@/components/Countdown";
 import { Confetti } from "@/components/Confetti";
 import { FloatingHearts } from "@/components/FloatingHearts";
 import { PhotoSlideshow } from "@/components/PhotoSlideshow";
 import { Candles } from "@/components/Candles";
 import { Message } from "@/components/Message";
+import { SurpriseEnding } from "@/components/SurpriseEnding";
+import { CursorSparkles } from "@/components/CursorSparkles";
+import { ClickRipple } from "@/components/ClickRipple";
+import { MusicPlayer } from "@/components/MusicPlayer";
 
 const Index = () => {
   const [showCountdown, setShowCountdown] = useState(true);
   const [showConfetti, setShowConfetti] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
+  const [showSurprise, setShowSurprise] = useState(false);
 
   const handleCountdownComplete = () => {
     setShowCountdown(false);
@@ -29,10 +34,31 @@ const Index = () => {
     }, 500);
   };
 
+  // Trigger surprise section after message is visible
+  useEffect(() => {
+    if (showMessage) {
+      const timer = setTimeout(() => {
+        setShowSurprise(true);
+      }, 8000); // Show surprise after 8 seconds of message being visible
+      return () => clearTimeout(timer);
+    }
+  }, [showMessage]);
+
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-background via-primary/20 to-background overflow-x-hidden">
       {/* Background Effects */}
       <FloatingHearts />
+      
+      {/* Interactive Effects */}
+      {!showCountdown && (
+        <>
+          <CursorSparkles />
+          <ClickRipple />
+        </>
+      )}
+      
+      {/* Music Player */}
+      {!showCountdown && <MusicPlayer />}
       
       {/* Confetti */}
       {showConfetti && <Confetti />}
@@ -53,6 +79,13 @@ const Index = () => {
           {showMessage && (
             <div id="message-section" className="scroll-mt-20">
               <Message />
+            </div>
+          )}
+          
+          {/* Surprise Ending */}
+          {showSurprise && (
+            <div id="surprise-section" className="scroll-mt-20">
+              <SurpriseEnding />
             </div>
           )}
           
